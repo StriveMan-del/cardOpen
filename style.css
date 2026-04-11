@@ -1,0 +1,36 @@
+html,body{
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+header{
+    height: 10%;
+}
+footer{
+    height: 10%;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    height: 100%;
+}
+.main-grid{
+    flex:1;
+    height: 100%;
+    display: grid;
+    border: 2px black solid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.main-grid > div{
+    border: 2px black solid;
+}
+.center img{
+    display: block;
+    height: 100%;
+    margin: auto;
+}
+.pack{
+height: 100%;
+}
