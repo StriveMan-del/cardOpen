@@ -1,36 +1,114 @@
-html,body{
-    padding: 0;
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.packs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3vh;
     width: 100%;
     height: 100%;
 }
-header{
-    height: 10%;
+
+.pack {
+    width: 30vh;
+    height: 42vh;
+    perspective: 1000px;
 }
-footer{
-    height: 10%;
+
+.packs.packs--triple .pack {
+    width: 20vh;
+    height: 28vh;
 }
-.container{
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
+
+.card-inner {
+    position: relative;
+    width: 100%;
     height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
 }
-.main-grid{
-    flex:1;
+
+.card-front,
+.card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
     height: 100%;
-    display: grid;
-    border: 2px black solid;
-    grid-template-columns: 1fr 1fr 1fr;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
 }
-.main-grid > div{
-    border: 2px black solid;
+
+.card-front {
+    transform: rotateY(0deg);
 }
-.center img{
+.card-front img {
     display: block;
+    width: 100%;
     height: 100%;
-    margin: auto;
+    object-fit: cover;
 }
-.pack{
-height: 100%;
+
+.card-back {
+    transform: rotateY(180deg);
+    background: #2d3436;
+}
+
+/* Оба слоя занимают всё пространство card-back и накладываются друг на друга */
+.card-back-mystery,
+.card-back-reveal {
+    position: absolute;
+    inset: 0;
+}
+.card-back-mystery img,
+.card-back-reveal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Мистери виден по умолчанию, пульсирует во время кручения */
+.card-back-mystery {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.75; }
+    50%      { opacity: 1; }
+}
+
+/* Реveal скрыт до момента раскрытия */
+.card-back-reveal {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card-back.is-revealed .card-back-mystery {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.card-back.is-revealed .card-back-reveal {
+    opacity: 1;
+    transform: scale(1);
 }
